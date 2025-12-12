@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abid General Store - Bahawalpur</title>
+    <style>
+        /* General Settings */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f8f9fa; color: #333; }
+        
+        /* Header Section */
+        header { background-color: #fff; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        header h1 { margin: 0; color: #2c3e50; font-size: 26px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+        header p { margin: 5px 0 0; color: #7f8c8d; font-size: 14px; }
+
+        /* Address Banner */
+        .address-banner { background-color: #2c3e50; color: white; text-align: center; padding: 8px; font-size: 12px; }
+
+        /* Navigation / Filter Buttons */
+        .filters { text-align: center; padding: 20px; overflow-x: auto; white-space: nowrap; }
+        .filter-btn { background: #fff; border: 1px solid #ddd; padding: 8px 15px; margin: 5px; border-radius: 20px; cursor: pointer; transition: 0.3s; font-size: 14px; }
+        .filter-btn:hover, .filter-btn.active { background-color: #27ae60; color: white; border-color: #27ae60; }
+
+        /* Product Grid */
+        .container { max-width: 1200px; margin: auto; padding: 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+        
+        /* Product Card */
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: transform 0.2s; text-align: center; padding-bottom: 15px; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* Product Image */
+        .product-img { width: 100%; height: 160px; background-color: #eee; object-fit: cover; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 12px; overflow: hidden; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .product-info { padding: 10px; }
+        .product-title { font-size: 15px; font-weight: bold; margin: 5px 0; color: #2c3e50; height: 40px; overflow: hidden; }
+        .product-price { color: #e67e22; font-weight: bold; margin-bottom: 10px; display: block; }
+        
+        /* WhatsApp Button */
+        .order-btn { background-color: #25D366; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 13px; display: inline-block; width: 80%; font-weight: 500; border: none; cursor: pointer; }
+        .order-btn:hover { background-color: #1ebc57; }
+
+        /* Footer */
+        footer { background-color: #34495e; color: white; text-align: center; padding: 30px 20px; margin-top: 40px; }
+        .footer-address { font-size: 14px; margin-bottom: 10px; line-height: 1.6; }
+        
+        /* Responsive tweaks */
+        @media (min-width: 768px) {
+            .product-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+            .product-img { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Address Banner -->
+    <div class="address-banner">
+        📍 Mela Bazar, Basti Hamaitian Mohajir Colony, Bahawalpur
+    </div>
+
+    <!-- Header: Shop Name -->
+    <header>
+        <h1>Abid General Store</h1>
+        <p>Cosmetics • Jewellery • Baby Care • Household Items</p>
+    </header>
+
+    <!-- Categories Filter -->
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">All Items</button>
+        <button class="filter-btn" onclick="filterProducts('cosmetics')">Cosmetics</button>
+        <button class="filter-btn" onclick="filterProducts('baby')">Baby Care</button>
+        <button class="filter-btn" onclick="filterProducts('jewellery')">Jewellery</button>
+        <button class="filter-btn" onclick="filterProducts('daily')">Daily Use</button>
+    </div>
+
+    <!-- Products Section -->
+    <div class="container">
+        <div class="product-grid" id="product-list">
+            
+            <!-- Product 1: Perfume -->
+            <div class="product-card cosmetics">
+                <div class="product-img"><img src="https://placehold.co/300x300/pink/white?text=Perfume" alt="Perfume"></div>
+                <div class="product-info">
+                    <div class="product-title">Luxury Perfume</div>
+                    <span class="product-price">Rs. 850</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Luxury Perfume', '850')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <!-- Product 2: Pampers -->
+            <div class="product-card baby">
+                <div class="product-img"><img src="https://placehold.co/300x300/skyblue/white?text=Pampers" alt="Pampers"></div>
+                <div class="product-info">
+                    <div class="product-title">Baby Pampers (L)</div>
+                    <span class="product-price">Rs. 1200</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Baby Pampers Large', '1200')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <!-- Product 3: Face Wash -->
+            <div class="product-card cosmetics">
+                <div class="product-img"><img src="https://placehold.co/300x300/lightgreen/white?text=Face+Wash" alt="Face Wash"></div>
+                <div class="product-info">
+                    <div class="product-title">Glow Face Wash</div>
+                    <span class="product-price">Rs. 350</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Glow Face Wash', '350')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <!-- Product 4: Jewellery Set -->
+            <div class="product-card jewellery">
+                <div class="product-img"><img src="https://placehold.co/300x300/gold/white?text=Necklace" alt="Jewellery"></div>
+                <div class="product-info">
+                    <div class="product-title">Gold Plated Set</div>
+                    <span class="product-price">Rs. 1500</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Gold Plated Set', '1500')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <!-- Product 5: Feeder -->
+            <div class="product-card baby">
+                <div class="product-img"><img src="https://placehold.co/300x300/orange/white?text=Feeder" alt="Feeder"></div>
+                <div class="product-info">
+                    <div class="product-title">Baby Feeder (Small)</div>
+                    <span class="product-price">Rs. 250</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Baby Feeder Small', '250')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <!-- Product 6: Shampoo -->
+            <div class="product-card daily">
+                <div class="product-img"><img src="https://placehold.co/300x300/blue/white?text=Shampoo" alt="Shampoo"></div>
+                <div class="product-info">
+                    <div class="product-title">Hair Shampoo</div>
+                    <span class="product-price">Rs. 400</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Hair Shampoo', '400')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+             <!-- Product 7: Hair Serum -->
+             <div class="product-card cosmetics">
+                <div class="product-img"><img src="https://placehold.co/300x300/purple/white?text=Serum" alt="Serum"></div>
+                <div class="product-info">
+                    <div class="product-title">Hair Serum</div>
+                    <span class="product-price">Rs. 600</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Hair Serum', '600')">Order on WhatsApp</button>
+                </div>
+            </div>
+            
+             <!-- Product 8: Air Freshener -->
+             <div class="product-card daily">
+                <div class="product-img"><img src="https://placehold.co/300x300/teal/white?text=Spray" alt="Spray"></div>
+                <div class="product-info">
+                    <div class="product-title">Room Air Freshener</div>
+                    <span class="product-price">Rs. 300</span>
+                    <button class="order-btn" onclick="orderOnWhatsApp('Air Freshener', '300')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <h3>Abid General Store</h3>
+        <p class="footer-address">
+            Retail Sector, Mela Bazar, Basti Hamaitian Mohajir Colony,<br>
+            Gli No 1, Bahawalpur, 63100, Pakistan
+        </p>
+        <p><strong>Contact:</strong> 0300 6831570</p>
+        <br>
+        <p style="font-size: 12px; color: #bbb;">&copy; 2024 Abid General Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Updated WhatsApp Number for Abid General Store
+        const shopPhoneNumber = "923006831570"; 
+
+        function orderOnWhatsApp(productName, price) {
+            const message = `Assalam-o-Alaikum, I want to order from Abid General Store: \n\n*${productName}*\nPrice: Rs. ${price}\n\nIs it available?`;
+            
+            // Check if user is on mobile or desktop to open correct link
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            let url = '';
+            
+            if (isMobile) {
+                url = `https://wa.me/${shopPhoneNumber}?text=${encodeURIComponent(message)}`;
+            } else {
+                url = `https://web.whatsapp.com/send?phone=${shopPhoneNumber}&text=${encodeURIComponent(message)}`;
+            }
+            
+            window.open(url, '_blank');
+        }
+
+        // Filter Logic
+        function filterProducts(category) {
+            let products = document.querySelectorAll('.product-card');
+            let buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            products.forEach(product => {
+                if (category === 'all') {
+                    product.style.display = 'block';
+                } else {
+                    if (product.classList.contains(category)) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
